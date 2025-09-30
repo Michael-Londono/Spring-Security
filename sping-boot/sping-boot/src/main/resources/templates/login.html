@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <style>
+        body {
+            background: #f0f2f5;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-container {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #3f4899;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #15193d;
+        }
+
+        .message {
+            text-align: center;
+            margin-top: 15px;
+            color: rgb(148, 6, 6);
+            font-weight: bold;
+        }
+
+        .success {
+            color: rgb(7, 166, 7);
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+    <h2>Iniciar sesión</h2>
+    <form th:action="@{/login}" method="post">
+        <div>
+            <label>Usuario:</label>
+            <input type="text" name="username" />
+        </div>
+        <div>
+            <label>Contraseña:</label>
+            <input type="password" name="password" />
+        </div>
+        <div>
+            <button type="submit">Ingresar</button>
+        </div>
+        <div th:if="${param.error}" class="message">
+            Credenciales incorrectas.
+        </div>
+        <div th:if="${param.logout}" class="message success">
+            Has cerrado sesión correctamente.
+        </div>
+    </form>
+</div>
+</body>
+</html>
