@@ -5,7 +5,7 @@
     <title>Login</title>
     <style>
         body {
-            background: #f0f2f5;
+            background: #c2b5b5fe;
             font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
@@ -14,7 +14,7 @@
         }
 
         .login-container {
-            background: #fff;
+            background: #f7ececd7;
             padding: 30px 40px;
             border-radius: 10px;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
@@ -72,7 +72,7 @@
 </head>
 <body>
 <div class="login-container">
-    <h2>Iniciar sesión</h2>
+    <h2>Inicio de sesión</h2>
     <form th:action="@{/login}" method="post">
         <div>
             <label>Usuario:</label>
@@ -83,13 +83,13 @@
             <input type="password" name="password" />
         </div>
         <div>
-            <button type="submit">Ingresar</button>
+            <button type="submit">Validar</button>
         </div>
         <div th:if="${param.error}" class="message">
-            Credenciales incorrectas.
+            Las credenciales no coinciden.
         </div>
         <div th:if="${param.logout}" class="message success">
-            Has cerrado sesión correctamente.
+            Sesión finalizada.
         </div>
     </form>
 </div>

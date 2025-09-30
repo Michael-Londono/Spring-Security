@@ -17,7 +17,7 @@ public class PrimerProyectoApplication {
     public static void main(String[] args) {
         SpringApplication.run(PrimerProyectoApplication.class, args);
     }
-/* 
+    /*
     @Bean
     CommandLineRunner generateHash(){ 
         return args -> {
@@ -27,5 +27,5 @@ public class PrimerProyectoApplication {
             System.out.println("Nuevo hash para 2312: " + newHash);
         };
     }
-*/
+ */
 }
